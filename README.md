@@ -1,5 +1,19 @@
 # 明細ローカルCSV — 銀行・クレカWeb明細PDF/CSV 完全オフライン変換＆残高自動照合デモ
 
+> **無料Liteと Pro の違い（先にお読みください）**
+> このページは「明細ローカルCSV」の無料Liteデモです。全処理はブラウザ内（CSP connect-src 'none'）で完結し、明細データを外部送信しません。
+
+## 無料Lite（¥0）vs Pro（¥3,980）— 比較表
+| 項目 | 無料Lite（このデモ） | Pro（買い切り ¥3,980） |
+|---|---|---|
+| 価格 | ¥0 | ¥3,980（買い切り・月額なし） |
+| 処理場所 | ブラウザ内・通信ゼロ | 同左（単一HTMLファイル） |
+| 明細の抽出・変換 | 基本変換を試用可 | 銀行・クレカ明細PDF／CSVの抽出、残高自動照合（1円単位） |
+| 出力形式 | freee／MF／弥生 | freee／MF／弥生 |
+| 入手先 | このデモページ | [BOOTH Pro版](https://mg-ventures.booth.pm/items/9258040)（[無料Lite版](https://mg-ventures.booth.pm/items/9258021)） |
+
+![明細ローカルCSV Pro 実画面](assets/screenshot_meisai_csv_jp.png)
+
 銀行やクレジットカードのWeb明細PDF（テキスト層付き）・CSVを、**クラウドへ一切アップロードせずに**ブラウザ内だけで解析・残高1円単位自動照合・CSV変換できるツール『明細ローカルCSV』の無料1クリック体験版です。
 
 - **今すぐブラウザで試す（登録不要・無料デモ）**：[https://mscsupport2026-lab.github.io/meisai-csv-demo/](https://mscsupport2026-lab.github.io/meisai-csv-demo/)
