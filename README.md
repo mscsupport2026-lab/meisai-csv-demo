@@ -41,3 +41,6 @@
 
 - **クリ帳CSV ローカル**（BOOTH / ココナラ / FANBOX / Gumroad → 会計3社CSV）：[https://mscsupport2026-lab.github.io/kuricho-csv-demo/](https://mscsupport2026-lab.github.io/kuricho-csv-demo/)
 - **差分ローカル**（契約書 Word `.docx` ↔ PDF 完全オフライン比較）：[https://mscsupport2026-lab.github.io/sabun-local-demo/](https://mscsupport2026-lab.github.io/sabun-local-demo/)
+
+
+- 💴 **Free 3-Year Accounting Cost Watch (JP / Dec 2026 Verified):** https://mscsupport2026-lab.github.io/accounting-cost-watch/
