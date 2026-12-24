@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
-<meta name="description" content="銀行・クレジットカードのWeb明細PDFおよび明細CSVをブラウザ内だけ（外部送信0バイト・CSP connect-src none）で1円残高自動照合し、freee・マネーフォワード27列・弥生会計25列CSVへ変換できる無料体験版です。">
 <title>明細ローカルCSV Lite（無料動作確認版）</title>
+<meta name="description" content="銀行・クレジットカードのWeb明細PDFおよび明細CSVをブラウザ内だけ（外部送信0バイト・CSP connect-src none）で1円残高自動照合し、freee・マネーフォワード27列・弥生会計25列CSVへ変換できる無料体験版です。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="明細ローカルCSV — 銀行・クレカ明細PDFを完全オフラインで1円残高照合＆会計3社CSV変換">
 <meta property="og:description" content="外部サーバーへ1バイトも送信せず、銀行・カードWeb明細PDFの1円残高自動照合＆freee・マネフォ27列・弥生25列変換を試せる無料ブラウザ体験版。">
@@ -64,22 +64,28 @@
   .tag.err { background: #fee2e2; color: #991b1b; }
   .pw-box { margin-top: 12px; padding: 12px; background: #fffbeb; border: 1px solid #f59e0b; border-radius: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .disclaimer { margin-top: 20px; padding: 14px 16px; background: #f1f5f9; border-radius: 10px; font-size: 0.78rem; color: #475569; }
+  .upsell-footer { margin-top: 16px; padding: 12px 16px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; text-align: center; font-size: 0.82rem; color: #334155; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 14px; }
+  .upsell-footer a { color: #1d4ed8; font-weight: 700; text-decoration: none; }
+  .upsell-footer a:hover { text-decoration: underline; }
+  .upsell-footer .btn-pro-link { background: #1d4ed8; color: #fff; padding: 6px 12px; border-radius: 7px; text-decoration: none; font-weight: 700; }
+  .upsell-footer .btn-pro-link:hover { background: #1e40af; text-decoration: none; }
   .hidden { display: none !important; }
 
-    /* === A4 Print Optimization (MG Ventures Standard) === */
+    /* === A4 Print Optimization (MG Ventures Standard v1.2) === */
     @page { size: A4 portrait; margin: 10mm; }
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; box-shadow: none !important; }
       html, body { background: #ffffff !important; color: #0f172a !important; font-size: 9pt !important; margin: 0 !important; padding: 0 !important; }
       div, section, main, article { overflow: visible !important; max-height: none !important; }
       .wrap, .container, main { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
-      button, .btn, .btn-primary, .btn-secondary, .drop-zone, .dropzone, .upload-zone, .tabs, .tab-bar, .filter-bar, .actions, .cta-box, .upsell, .promo-banner, .no-print, input[type="file"] { display: none !important; }
+      button, .btn, .btn-primary, .btn-secondary, .drop-zone, .dropzone, .upload-zone, .tabs, .tab-bar, .filter-bar, .actions, .cta-box, .upsell, .upsell-box, .upsell-footer, .demo-banner, .demo-footer, .promo-banner, .no-print, input[type="file"] { display: none !important; }
       header, .hero { padding: 10px 14px !important; margin-bottom: 10px !important; border-radius: 6px !important; }
       h1, h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
-      .card, .panel, .kpi, .stat, tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+      .card, .panel { break-inside: auto !important; page-break-inside: auto !important; }
+      .kpi, .stat, tr { break-inside: avoid !important; page-break-inside: avoid !important; }
       table { width: 100% !important; max-width: 100% !important; border-collapse: collapse !important; font-size: 8pt !important; }
       thead { display: table-header-group !important; }
-      th, td { padding: 4px 5px !important; overflow-wrap: anywhere !important; word-break: break-word !important; }
+      th, td { padding: 4px 5px !important; white-space: normal !important; overflow-wrap: anywhere !important; word-break: break-word !important; }
     }
 
   .demo-banner { background: #ecfdf5; border: 1px solid #34d399; color: #065f46; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: 0.84rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
@@ -118,7 +124,7 @@
     <span style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
       <a href="https://github.com/mscsupport2026-lab/meisai-csv-demo" target="_blank" rel="noopener noreferrer">GitHub リポジトリ</a>
       <a href="https://mg-ventures.booth.pm/items/9258021" target="_blank" rel="noopener noreferrer">無料HTML版 Lite (¥0)</a>
-      <a href="https://mg-ventures.booth.pm/items/9258040" target="_blank" rel="noopener noreferrer">フル版 Pro (先着5名 ¥500〜・通常¥3,980) →</a>
+      <a href="https://mg-ventures.booth.pm/items/9258040" target="_blank" rel="noopener noreferrer">フル版 Pro (¥3,980) →</a>
     </span>
   </div>
   <div class="grid grid-2">
@@ -183,12 +189,12 @@
   <section class="upsell-box">
     <h3>全件一括変換＋freee・マネーフォワード27列・弥生25列（純Shift-JIS）出力が必要な方へ</h3>
     <p>
-      有料フル版<strong>『明細ローカルCSV Pro（通常¥3,980 → 先着5名モニター枠 ¥500・買い切り・月額0円）』</strong>では、件数無制限での明細抽出・残高自動照合に加え、
+      有料フル版<strong>『明細ローカルCSV Pro（¥3,980 買い切り・月額0円）』</strong>では、件数無制限での明細抽出・残高自動照合に加え、
       <strong>freee 取引インポートCSV / マネーフォワード公式27列CSV / 弥生会計公式25列（純Shift-JIS）</strong> をワンクリック出力できます。
       ローカル単一HTMLファイルのため、オフライン環境でずっと使い続けられます（※購入前にこの無料デモでお手元のPDF/CSVが読めるか必ずお試しください）。
     </p>
     <div class="upsell-actions">
-      <a class="btn-cta-pro" href="https://mg-ventures.booth.pm/items/9258040" target="_blank" rel="noopener noreferrer">BOOTH でフル版 Pro（先着5名 ¥500〜・通常¥3,980）を見る →</a>
+      <a class="btn-cta-pro" href="https://mg-ventures.booth.pm/items/9258040" target="_blank" rel="noopener noreferrer">BOOTH でフル版 Pro（¥3,980）を見る →</a>
       <a class="btn-cta-sec" href="https://mg-ventures.booth.pm/items/9258021" target="_blank" rel="noopener noreferrer">オフラインHTML版 Lite（¥0）をダウンロード</a>
       <a class="btn-cta-sec" href="https://note.com/hiroshima1989/n/n4ed5cade0a4d" target="_blank" rel="noopener noreferrer">安全な明細PDF変換の解説記事（note）</a>
     </div>
@@ -196,7 +202,8 @@
       MG Ventures 無料オフライン体験デモ：
       <a href="https://mscsupport2026-lab.github.io/kuricho-csv-demo/" target="_blank" rel="noopener noreferrer">クリ帳CSV（BOOTH/販路売上）</a>
       <a href="https://mscsupport2026-lab.github.io/sabun-local-demo/" target="_blank" rel="noopener noreferrer">差分ローカル（契約書docx↔PDF比較）</a>
-      <a href="https://mscsupport2026-lab.github.io/" target="_blank" rel="noopener noreferrer">無料ローカルツール館（全14ツール）</a>
+      <a href="https://mscsupport2026-lab.github.io/mask-local-demo/" target="_blank" rel="noopener noreferrer">マスクローカル（PDF物理黒塗り＆AI匿名化）</a>
+      <a href="https://mscsupport2026-lab.github.io/" target="_blank" rel="noopener noreferrer">無料ローカルツール館（全16ツール）</a>
     </div>
   </section>
 
@@ -206,14 +213,14 @@
     2. <strong>対象範囲</strong>：金融機関のWeb明細からダウンロードしたテキスト層付きPDF・CSV専用です（紙をスキャンした画像PDFは非対応）。<br>
     3. <strong>税理士法に関する免責</strong>：本ツールは明細データの抽出・検算・フォーマット変換ツールであり、個別の税務相談・勘定科目判断・申告代行は行いません。最終的な科目・税区分・事業按分は必ずご自身または税理士・所轄税務署へご確認ください。
   </div>
-  <footer class="demo-footer">
+    <footer class="demo-footer no-print">
     <a href="https://github.com/mscsupport2026-lab/meisai-csv-demo" target="_blank" rel="noopener noreferrer">GitHub リポジトリ＆比較表</a>
     <span>·</span>
     <a href="https://mg-ventures.booth.pm/items/9258021" target="_blank" rel="noopener noreferrer">無料HTML版 Lite (¥0)</a>
     <span>·</span>
-    <a href="https://mg-ventures.booth.pm/items/9258040" target="_blank" rel="noopener noreferrer">明細ローカルCSV Pro (先着5名 ¥500〜・通常¥3,980)</a>
+    <a href="https://mg-ventures.booth.pm/items/9258040" target="_blank" rel="noopener noreferrer">明細ローカルCSV Pro (¥3,980)</a>
     <span>·</span>
-    <a href="https://mscsupport2026-lab.github.io/" target="_blank" rel="noopener noreferrer">MG Ventures 無料ローカルツール館</a>
+    <a href="https://mscsupport2026-lab.github.io/" target="_blank" rel="noopener noreferrer">MG Ventures 無料ローカルツール館（全16ツール）</a>
   </footer>
 </main>
 
