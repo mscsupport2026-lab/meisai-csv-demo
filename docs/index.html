@@ -69,6 +69,26 @@
   .upsell-footer a:hover { text-decoration: underline; }
   .upsell-footer .btn-pro-link { background: #1d4ed8; color: #fff; padding: 6px 12px; border-radius: 7px; text-decoration: none; font-weight: 700; }
   .upsell-footer .btn-pro-link:hover { background: #1e40af; text-decoration: none; }
+  .btn-pro-lock { background: #f8fafc; color: #1e3a8a; border: 1.5px dashed #60a5fa; font-weight: 700; }
+  .btn-pro-lock:hover, .btn-pro-lock:focus-visible { background: #eff6ff; border-color: #1d4ed8; color: #1d4ed8; }
+  .post-run-pro-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; margin: 0 0 14px; padding: 11px 14px; border-radius: 10px; background: linear-gradient(135deg, #eff6ff 0%, #ecfdf5 100%); border: 1.5px solid #3b82f6; color: #0f172a; font-size: 0.84rem; }
+  .post-run-pro-bar[hidden] { display: none !important; }
+  .post-run-pro-bar .pr-msg { flex: 1 1 320px; line-height: 1.5; }
+  .post-run-pro-bar .pr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .post-run-pro-bar a.pr-cta { display: inline-block; background: #1d4ed8; color: #fff; text-decoration: none; padding: 7px 13px; border-radius: 7px; font-weight: 700; font-size: 0.82rem; }
+  .post-run-pro-bar a.pr-cta:hover { background: #1e40af; }
+  .post-run-pro-bar button.pr-dismiss { background: transparent; border: 1px solid #cbd5e1; color: #475569; padding: 5px 9px; font-size: 0.78rem; border-radius: 6px; }
+  dialog.pro-dialog { max-width: min(560px, calc(100vw - 28px)); width: 100%; padding: 0; border: 1.5px solid #93c5fd; border-radius: 14px; box-shadow: 0 22px 50px rgba(15, 23, 42, 0.28); background: #fff; color: #0f172a; }
+  dialog.pro-dialog:modal { overscroll-behavior: contain; }
+  dialog.pro-dialog::backdrop { background: rgba(15, 23, 42, 0.56); backdrop-filter: blur(2px); overflow: hidden; overscroll-behavior: contain; }
+  .pro-dialog-head { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pro-dialog-head h1 { margin: 0; font-size: 1.02rem; line-height: 1.35; }
+  .pro-dialog-body { padding: 16px 20px; font-size: 0.86rem; line-height: 1.6; }
+  .pro-dialog-stat { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; border-radius: 8px; padding: 9px 12px; margin: 0 0 10px; font-size: 0.83rem; font-weight: 700; }
+  .pro-dialog-sample { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.75rem; overflow-x: auto; white-space: pre; margin: 10px 0 12px; }
+  .pro-dialog-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 20px 16px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+  .pro-dialog-actions a.dlg-cta { display: inline-block; background: #1d4ed8; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 8px; font-weight: 800; font-size: 0.85rem; }
+  .pro-dialog-actions a.dlg-cta:hover { background: #1e40af; }
   .hidden { display: none !important; }
 
     /* === A4 Print Optimization (MG Ventures Standard v1.2) === */
@@ -78,7 +98,7 @@
       html, body { background: #ffffff !important; color: #0f172a !important; font-size: 9pt !important; margin: 0 !important; padding: 0 !important; }
       div, section, main, article { overflow: visible !important; max-height: none !important; }
       .wrap, .container, main { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
-      button, .btn, .btn-primary, .btn-secondary, .drop-zone, .dropzone, .upload-zone, .tabs, .tab-bar, .filter-bar, .actions, .cta-box, .upsell, .upsell-box, .upsell-footer, .demo-banner, .demo-footer, .promo-banner, .no-print, input[type="file"] { display: none !important; }
+      button, .btn, .btn-primary, .btn-secondary, .btn-pro-lock, .drop-zone, .dropzone, .upload-zone, .tabs, .tab-bar, .filter-bar, .actions, .cta-box, .upsell, .upsell-box, .upsell-footer, .post-run-pro-bar, dialog.pro-dialog, .demo-banner, .demo-footer, .promo-banner, .no-print, input[type="file"] { display: none !important; }
       header, .hero { padding: 10px 14px !important; margin-bottom: 10px !important; border-radius: 6px !important; }
       h1, h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
       .card, .panel { break-inside: auto !important; page-break-inside: auto !important; }
@@ -169,9 +189,17 @@
 
     <div class="btn-row" style="margin-bottom:14px;">
       <button id="btnExportUnified" type="button" class="primary" disabled>5列明細CSVをダウンロード（UTF-8 BOM）</button>
-      <button type="button" disabled>freee 取引CSV（Pro版）</button>
-      <button type="button" disabled>マネーフォワード 27列CSV（Pro版）</button>
-      <button type="button" disabled>弥生会計 25列Shift-JIS（Pro版）</button>
+      <button type="button" class="btn-pro-lock" data-pro-feature="freee">🔒 freee 取引CSV（Proプレビュー）</button>
+      <button type="button" class="btn-pro-lock" data-pro-feature="mf">🔒 マネーフォワード 27列CSV（Proプレビュー）</button>
+      <button type="button" class="btn-pro-lock" data-pro-feature="yayoi">🔒 弥生会計 25列Shift-JIS（Proプレビュー）</button>
+    </div>
+    <div id="postRunProBar" class="post-run-pro-bar no-print" role="status" aria-live="polite" hidden>
+      <div id="postRunProMsg" class="pr-msg"></div>
+      <div class="pr-actions">
+        <button id="btnPostRunPreview" type="button" class="btn-pro-lock" data-pro-feature="overview">🔒 会計3社出力プレビュー</button>
+        <a class="pr-cta" href="https://mg-ventures.booth.pm/items/9258040" target="_blank" rel="noopener noreferrer">BOOTHでPro版を見る →</a>
+        <button id="btnDismissProBar" type="button" class="pr-dismiss" aria-label="案内を閉じる">×</button>
+      </div>
     </div>
 
     <div class="table-wrap">
@@ -213,6 +241,24 @@
     2. <strong>対象範囲</strong>：金融機関のWeb明細からダウンロードしたテキスト層付きPDF・CSV専用です（紙をスキャンした画像PDFは非対応）。<br>
     3. <strong>税理士法に関する免責</strong>：本ツールは明細データの抽出・検算・フォーマット変換ツールであり、個別の税務相談・勘定科目判断・申告代行は行いません。最終的な科目・税区分・事業按分は必ずご自身または税理士・所轄税務署へご確認ください。
   </div>
+  <dialog id="proPreviewDialog" class="pro-dialog no-print" closedby="any" aria-labelledby="proDialogTitle">
+    <div class="pro-dialog-head">
+      <h1 id="proDialogTitle">明細ローカルCSV Pro — 出力プレビュー</h1>
+      <button id="btnCloseProX" type="button" aria-label="閉じる" style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.35);padding:4px 10px;border-radius:6px;font-weight:700;">✕</button>
+    </div>
+    <div class="pro-dialog-body">
+      <div id="proDialogStat" class="pro-dialog-stat"></div>
+      <p id="proDialogDesc" style="margin:0 0 8px;"></p>
+      <pre id="proDialogSample" class="pro-dialog-sample"></pre>
+      <p id="proDialogBundleHint" style="margin:0; font-size:0.8rem; color:#475569;"></p>
+    </div>
+    <div class="pro-dialog-actions">
+      <a class="dlg-cta" href="https://mg-ventures.booth.pm/items/9258040" target="_blank" rel="noopener noreferrer">BOOTHで明細ローカル Pro（買切・月額0円）を見る →</a>
+      <form method="dialog" style="margin:0;">
+        <button id="btnCloseProDlg" type="submit" value="close" autofocus>無料体験を続ける</button>
+      </form>
+    </div>
+  </dialog>
     <footer class="demo-footer no-print">
     <a href="https://github.com/mscsupport2026-lab/meisai-csv-demo" target="_blank" rel="noopener noreferrer">GitHub リポジトリ＆比較表</a>
     <span>·</span>
@@ -1007,6 +1053,8 @@ function exportStatementYayoiCsv(records, preset = {}) {
       $("btnExportFreee").disabled = !hasData;
       $("btnExportMF").disabled = !hasData;
       $("btnExportYayoi").disabled = !hasData;
+    } else if (typeof updatePostRunProBar === "function") {
+      updatePostRunProBar(state.records.length, sumOut, sumIn, bal);
     }
 
     const tbody = $("detailTbody");
@@ -1244,6 +1292,93 @@ function exportStatementYayoiCsv(records, preset = {}) {
       const { sjisBytes } = exportStatementYayoiCsv(state.records, getAccountingPreset());
       downloadBlob(sjisBytes, "meisai_yayoi_sjis_" + stamp() + ".csv", "text/csv;charset=shift_jis");
     });
+  } else {
+    let proBarDismissed = false;
+    function updatePostRunProBar(count, sumOut, sumIn, bal) {
+      const bar = $("postRunProBar");
+      const msg = $("postRunProMsg");
+      if (!bar || !msg) return;
+      if (count <= 0 || proBarDismissed) {
+        bar.hidden = true;
+        return;
+      }
+      const checkLabel =
+        bal && bal.checkedCount > 0 && bal.mismatchCount === 0 ? "残高全行一致OK・" : "";
+      msg.innerHTML =
+        "<strong>✨ 明細抽出が完了しました（" +
+        checkLabel +
+        count.toLocaleString("ja-JP") +
+        "件 / 出金 " +
+        fmtYen(sumOut) +
+        "・入金 " +
+        fmtYen(sumIn) +
+        "）</strong>：21件以上の無制限変換と freee・マネフォ27列・弥生25列(純Shift-JIS) 出力はフル版 Pro（買い切り・月額0円）で解放されます。";
+      bar.hidden = false;
+    }
+
+    const dlg = $("proPreviewDialog");
+    if (dlg) {
+      const PRO_INFO = {
+        freee: {
+          title: "freee 取引インポートCSV（Pro版機能）",
+          desc: "残高1円照合を通過した全明細を、口座・カード別の勘定科目／税区分プリセット付きで freee 取込用CSVへ1クリック出力します。",
+          sample: "収支区分,発生日,取引先,勘定科目,税区分,金額,決済口座,備考\n収入,2026-01-10,ピクシブ(カ,売上高,課税売上10%,85000,普通預金,振込 ピクシブ(カ\n支出,2026-01-15,口座振替,雑費,課対仕入10%,4980,普通預金,クラウド会計・サーバー利用料",
+        },
+        mf: {
+          title: "マネーフォワード クラウド公式27列CSV（Pro版機能）",
+          desc: "銀行口座・クレジットカード（未払金自動切替対応）の仕訳をマネーフォワード27列仕様で件数無制限に出力します。",
+          sample: "取引No,取引日,借方勘定科目,借方補助科目,借方税区分,借方金額(円),貸方勘定科目,貸方税区分,貸方金額(円),摘要\n1,2026/01/10,普通預金,楽天銀行,対象外,85000,売上高,課税売上10%,85000,振込 ピクシブ(カ",
+        },
+        yayoi: {
+          title: "弥生会計 公式25列CSV・純Shift-JIS（Pro版機能）",
+          desc: "和暦（R8等）の西暦変換・2行摘要の自動結合・1円残高照合を済ませた全件を、弥生25列・純Shift-JISバイト列として文字化けゼロで出力します。",
+          sample: "2000,,,2026/01/10,普通預金,楽天銀行,対象外,85000,0,売上高,,課税売上込10%,85000,0,振込 ピクシブ(カ,,,,,,,,,,0",
+        },
+        overview: {
+          title: "明細ローカルCSV Pro（買い切り・月額0円）",
+          desc: "無料版と同じ完全オフライン抽出エンジン（外部送信0バイト）で、行数上限20件を解除し、freee・マネフォ27列・弥生25列(純Shift-JIS)と口座科目カスタマイズを解放します。",
+          sample: "対象：銀行・カードWeb明細PDF（パスワード解除対応）／ UTF-8・Shift-JIS明細CSV\n出力：5列明細CSV（無制限）/ freee / マネフォ27列 / 弥生25列(純Shift-JIS)",
+        },
+      };
+
+      function openProDialog(key) {
+        const info = PRO_INFO[key] || PRO_INFO.overview;
+        $("proDialogTitle").textContent = info.title;
+        const cnt = state.records.length;
+        $("proDialogStat").textContent =
+          cnt > 0
+            ? "現在の抽出明細：" + cnt + "件 → Pro版なら件数上限なしでそのまま会計3社CSVへ出力できます。"
+            : "「サンプル明細でお試し」またはお手元の明細PDFで先に抽出精度を確認できます。";
+        $("proDialogDesc").textContent = info.desc;
+        $("proDialogSample").textContent = info.sample;
+        $("proDialogBundleHint").textContent =
+          "※金融明細PDFもパスワードも一切外部送信されません（CSP connect-src 'none'）。確定申告3ツールまとめパックもショップ内でご案内しています。";
+        if (typeof dlg.showModal === "function") dlg.showModal();
+      }
+
+      document.querySelectorAll(".btn-pro-lock").forEach((btn) => {
+        btn.addEventListener("click", () => openProDialog(btn.getAttribute("data-pro-feature") || "overview"));
+      });
+      if ($("btnCloseProX")) $("btnCloseProX").addEventListener("click", () => dlg.close("close"));
+      if ($("btnCloseProDlg")) $("btnCloseProDlg").addEventListener("click", () => { if (dlg.open) dlg.close("close"); });
+      dlg.addEventListener("close", () => { dlg.returnValue = ""; });
+
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const outside = (e) => {
+          const r = dlg.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dlg.addEventListener("pointerdown", (e) => { pressedOutside = outside(e); });
+        dlg.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e)) dlg.close("backdrop"); });
+      }
+    }
+    if ($("btnDismissProBar")) {
+      $("btnDismissProBar").addEventListener("click", () => {
+        proBarDismissed = true;
+        if ($("postRunProBar")) $("postRunProBar").hidden = true;
+      });
+    }
   }
 
 })();
