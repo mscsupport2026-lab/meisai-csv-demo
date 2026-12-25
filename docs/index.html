@@ -1351,8 +1351,8 @@ function exportStatementYayoiCsv(records, preset = {}) {
             : "「サンプル明細でお試し」またはお手元の明細PDFで先に抽出精度を確認できます。";
         $("proDialogDesc").textContent = info.desc;
         $("proDialogSample").textContent = info.sample;
-        $("proDialogBundleHint").textContent =
-          "※金融明細PDFもパスワードも一切外部送信されません（CSP connect-src 'none'）。確定申告3ツールまとめパックもショップ内でご案内しています。";
+        $("proDialogBundleHint").innerHTML =
+          '※金融明細PDFもパスワードも一切外部送信されません（CSP connect-src \'none\'）。<br>🎁 <strong>まとめて74% OFF：</strong><a href="https://mg-ventures.booth.pm/items/9507213" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:700;">2026年確定申告コンプリート3点パック（クリ帳＋明細PDF＋契約書比較・先着10名 ¥2,980）を見る →</a>';
         if (typeof dlg.showModal === "function") dlg.showModal();
       }
 
